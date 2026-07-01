@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual Fizz - Pengganda Aplikasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .stat-item .label {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #fff;
+            color: #667eea;
+        }
+
+        /* App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 80px;
+        }
+
+        .app-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .app-card.cloned {
+            border: 2px solid #4CAF50;
+        }
+
+        .app-card.cloned::after {
+            content: '2';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #4CAF50;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.7em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .app-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 1.8em;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .app-icon.whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
+        .app-icon.instagram { background: linear-gradient(135deg, #E1306C, #C13584, #F77737); }
+        .app-icon.facebook { background: linear-gradient(135deg, #1877F2, #0d5cb6); }
+        .app-icon.twitter { background: linear-gradient(135deg, #1DA1F2, #0d8bd9); }
+        .app-icon.telegram { background: linear-gradient(135deg, #0088cc, #005f8f); }
+        .app-icon.tiktok { background: linear-gradient(135deg, #000000, #333333); }
+        .app-icon.youtube { background: linear-gradient(135deg, #FF0000, #cc0000); }
+        .app-icon.spotify { background: linear-gradient(135deg, #1DB954, #1ed760); }
+        .app-icon.netflix { background: linear-gradient(135deg, #E50914, #b20710); }
+        .app-icon.games { background: linear-gradient(135deg, #FF6B6B, #ee5a5a); }
+        .app-icon.shopee { background: linear-gradient(135deg, #EE4D2D, #d13b1b); }
+        .app-icon.tokopedia { background: linear-gradient(135deg, #42B549, #36913d); }
+
+        .app-name {
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .app-status {
+            font-size: 0.7em;
+            opacity: 0.7;
+        }
+
+        /* Action Button */
+        .fab {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            color: #667eea;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab:hover {
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            color: #333;
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .modal-header p {
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .clone-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-item:hover, .option-item.selected {
+            border-color: #667eea;
+            background: #f0f3ff;
+        }
+
+        .option-item i {
+            font-size: 1.5em;
+            margin-right: 15px;
+            color: #667eea;
+        }
+
+        .option-info h4 {
+            margin-bottom: 3px;
+        }
+
+        .option-info p {
+            font-size: 0.8em;
+            color: #888;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+        }
+
+        .btn-confirm:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 2000;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.error {
+            background: #f44336;
+        }
+
+        /* Cloned Apps Section */
+        .cloned-section {
+            display: none;
+        }
+
+        .cloned-section.active {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            opacity: 0.7;
+        }
+
+        .empty-state i {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            display: none;
+            margin: 15px 0;
+        }
+
+        .progress-container.active {
+            display: block;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 4px;
+        }
+
+        /* Settings */
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .toggle {
+            width: 50px;
+            height: 26px;
+            background: #ccc;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle.active {
+            background: #4CAF50;
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        .toggle.active::after {
+            transform: translateX(24px);
+        }
+
+        /* Search */
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 1em;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* App Detail Modal */
+        .app-detail {
+            text-align: center;
+        }
+
+        .app-detail .app-icon-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2.5em;
+        }
+
+        .detail-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .detail-btn {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .detail-btn:hover {
+            border-color: #667eea;
+            background: #f0f3ff;
+        }
+
+        .detail-btn i {
+            font-size: 1.5em;
+            color: #667eea;
+        }
+
+        .detail-btn span {
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            .app-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-clone"></i> Dual Fizz</h1>
+            <p>Pengganda Aplikasi Cerdas</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="number" id="totalApps">12</div>
+                <div class="label">Aplikasi</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="clonedCount">0</div>
+                <div class="label">Terduplikasi</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="activeCount">0</div>
+                <div class="label">Aktif</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('all')">Semua Aplikasi</button>
+            <button class="tab-btn" onclick="switchTab('cloned')">Terduplikasi</button>
+            <button class="tab-btn" onclick="switchTab('settings')">Pengaturan</button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box" id="searchBox">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Cari aplikasi..." id="searchInput" onkeyup="searchApps()">
+        </div>
+
+        <!-- All Apps Section -->
+        <div class="all-apps-section" id="allAppsSection">
+            <div class="app-grid" id="appGrid">
+                <!-- Apps will be generated by JS -->
+            </div>
+        </div>
+
+        <!-- Cloned Apps Section -->
+        <div class="cloned-section" id="clonedSection">
+            <div class="app-grid" id="clonedGrid"></div>
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <i class="fas fa-box-open"></i>
+                <h3>Belum Ada Aplikasi Terduplikasi</h3>
+                <p>Pilih aplikasi dari tab Semua Aplikasi untuk menggandakan</p>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="cloned-section" id="settingsSection">
+            <div class="settings-item">
+                <div>
+                    <h4>Notifikasi</h4>
+                    <p style="font-size:0.8em; opacity:0.7;">Terima notifikasi dari aplikasi terduplikasi</p>
+                </div>
+                <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+            </div>
+            <div class="settings-item">
+                <div>
+                    <h4>Mode Hemat Baterai</h4>
+                    <p style="font-size:0.8em; opacity:0.7;">Kurangi penggunaan baterai untuk aplikasi latar</p>
+                </div>
+                <div class="toggle" onclick="this.classList.toggle('active')"></div>
+            </div>
+            <div class="settings-item">
+                <div>
+                    <h4>Kunci Aplikasi</h4>
+                    <p style="font-size:0.8em; opacity:0.7;">Lindungi aplikasi terduplikasi dengan PIN</p>
+                </div>
+                <div class="toggle" onclick="this.classList.toggle('active')"></div>
+            </div>
+            <div class="settings-item">
+                <div>
+                    <h4>Auto-Update</h4>
+                    <p style="font-size:0.8em; opacity:0.7;">Perbarui aplikasi terduplikasi otomatis</p>
+                </div>
+                <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+            </div>
+            <div class="settings-item">
+                <div>
+                    <h4>Hapus Data Saat Keluar</h4>
+                    <p style="font-size:0.8em; opacity:0.7;">Bersihkan cache saat menutup aplikasi</p>
+                </div>
+                <div class="toggle" onclick="this.classList.toggle('active')"></div>
+            </div>
+        </div>
+
+        <!-- FAB -->
+        <button class="fab" onclick="showAddModal()" title="Tambah Aplikasi">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <!-- Clone Modal -->
+    <div class="modal-overlay" id="cloneModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-clone"></i> Gandakan Aplikasi</h2>
+                <p>Pilih metode penggandaan untuk <strong id="modalAppName">Aplikasi</strong></p>
+            </div>
+            
+            <div class="clone-options">
+                <div class="option-item selected" onclick="selectOption(this, 'parallel')">
+                    <i class="fas fa-layer-group"></i>
+                    <div class="option-info">
+                        <h4>Parallel Space</h4>
+                        <p>Jalankan 2 instance secara bersamaan</p>
+                    </div>
+                </div>
+                <div class="option-item" onclick="selectOption(this, 'isolated')">
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="option-info">
+                        <h4>Ruang Terisolasi</h4>
+                        <p>Data terpisah, lebih aman & privat</p>
+                    </div>
+                </div>
+                <div class="option-item" onclick="selectOption(this, 'lite')">
+                    <i class="fas fa-feather"></i>
+                    <div class="option-info">
+                        <h4>Versi Lite</h4>
+                        <p>Ringan, hemat memori & baterai</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p style="text-align:center; margin-top:8px; font-size:0.85em; color:#666;">
+                    <i class="fas fa-spinner fa-spin"></i> <span id="progressText">Menggandakan aplikasi...</span>
+                </p>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-cancel" onclick="closeModal()">Batal</button>
+                <button class="btn btn-confirm" id="confirmBtn" onclick="confirmClone()">
+                    <i class="fas fa-clone"></i> Gandakan Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Detail Modal -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal">
+            <div class="app-detail" id="detailContent">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMsg">Aplikasi berhasil digandakan!</span>
+    </div>
+
+    <script>
+        // Data Aplikasi
+        const apps = [
+            { id: 1, name: 'WhatsApp', icon: 'fa-whatsapp', class: 'whatsapp', cloned: false, package: 'com.whatsapp' },
+            { id: 2, name: 'Instagram', icon: 'fa-instagram', class: 'instagram', cloned: false, package: 'com.instagram.android' },
+            { id: 3, name: 'Facebook', icon: 'fa-facebook-f', class: 'facebook', cloned: false, package: 'com.facebook.katana' },
+            { id: 4, name: 'Twitter/X', icon: 'fa-twitter', class: 'twitter', cloned: false, package: 'com.twitter.android' },
+            { id: 5, name: 'Telegram', icon: 'fa-telegram', class: 'telegram', cloned: false, package: 'org.telegram.messenger' },
+            { id: 6, name: 'TikTok', icon: 'fa-music', class: 'tiktok', cloned: false, package: 'com.zhiliaoapp.musically' },
+            { id: 7, name: 'YouTube', icon: 'fa-youtube', class: 'youtube', cloned: false, package: 'com.google.android.youtube' },
+            { id: 8, name: 'Spotify', icon: 'fa-spotify', class: 'spotify', cloned: false, package: 'com.spotify.music' },
+            { id: 9, name: 'Netflix', icon: 'fa-play', class: 'netflix', cloned: false, package: 'com.netflix.mediaclient' },
+            { id: 10, name: 'Game Center', icon: 'fa-gamepad', class: 'games', cloned: false, package: 'com.game.center' },
+            { id: 11, name: 'Shopee', icon: 'fa-shopping-bag', class: 'shopee', cloned: false, package: 'com.shopee.id' },
+            { id: 12, name: 'Tokopedia', icon: 'fa-store', class: 'tokopedia', cloned: false, package: 'com.tokopedia.tkpd' }
+        ];
+
+        let selectedApp = null;
+        let cloneMethod = 'parallel';
+        let clonedApps = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderApps();
+            updateStats();
+        });
+
+        // Render Apps
+        function renderApps(filter = '') {
+            const grid = document.getElementById('appGrid');
+            grid.innerHTML = '';
+            
+            const filtered = apps.filter(app => 
+                app.name.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            filtered.forEach(app => {
+                const card = document.createElement('div');
+                card.className = `app-card ${app.cloned ? 'cloned' : ''}`;
+                card.onclick = () => app.cloned ? showAppDetail(app) : openCloneModal(app);
+                
+                card.innerHTML = `
+                    <div class="app-icon ${app.class}">
+                        <i class="fab ${app.icon}"></i>
+                    </div>
+                    <div class="app-name">${app.name}</div>
+                    <div class="app-status">${app.cloned ? 'Terduplikasi' : 'Tap untuk gandakan'}</div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Render Cloned Apps
+        function renderClonedApps() {
+            const grid = document.getElementById('clonedGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            grid.innerHTML = '';
+            
+            if (clonedApps.length === 0) {
+                emptyState.style.display = 'block';
+                grid.style.display = 'none';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            grid.style.display = 'grid';
+            
+            clonedApps.forEach(app => {
+                const card = document.createElement('div');
+                card.className = 'app-card cloned';
+                card.onclick = () => showAppDetail(app);
+                
+                card.innerHTML = `
+                    <div class="app-icon ${app.class}">
+                        <i class="fab ${app.icon}"></i>
+                    </div>
+                    <div class="app-name">${app.name} 2</div>
+                    <div class="app-status">${getMethodName(app.cloneMethod)}</div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function getMethodName(method) {
+            const names = {
+                'parallel': 'Parallel',
+                'isolated': 'Isolated',
+                'lite': 'Lite Mode'
+            };
+            return names[method] || method;
+        }
+
+        // Switch Tab
+        function switchTab(tab) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update sections
+            document.getElementById('allAppsSection').style.display = 'none';
+            document.getElementById('clonedSection').classList.remove('active');
+            document.getElementById('settingsSection').classList.remove('active');
+            document.getElementById('searchBox').style.display = 'none';
+            
+            if (tab === 'all') {
+                document.getElementById('allAppsSection').style.display = 'block';
+                document.getElementById('searchBox').style.display = 'block';
+            } else if (tab === 'cloned') {
+                document.getElementById('clonedSection').classList.add('active');
+                renderClonedApps();
+            } else if (tab === 'settings') {
+                document.getElementById('settingsSection').classList.add('active');
+            }
+        }
+
+        // Search
+        function searchApps() {
+            const query = document.getElementById('searchInput').value;
+            renderApps(query);
+        }
+
+        // Open Clone Modal
+        function openCloneModal(app) {
+            selectedApp = app;
+            document.getElementById('modalAppName').textContent = app.name;
+            document.getElementById('cloneModal').classList.add('active');
+            
+            // Reset options
+            document.querySelectorAll('.option-item').forEach((item, index) => {
+                item.classList.toggle('selected', index === 0);
+            });
+            cloneMethod = 'parallel';
+        }
+
+        // Select Option
+        function selectOption(element, method) {
+            document.querySelectorAll('.option-item').forEach(item => item.classList.remove('selected'));
+            element.classList.add('selected');
+            cloneMethod = method;
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('cloneModal').classList.remove('active');
+            document.getElementById('detailModal').classList.remove('active');
+            document.getElementById('progressContainer').classList.remove('active');
+            document.getElementById('confirmBtn').disabled = false;
+            document.getElementById('confirmBtn').innerHTML = '<i class="fas fa-clone"></i> Gandakan Sekarang';
+        }
+
+        // Confirm Clone
+        function confirmClone() {
+            const btn = document.getElementById('confirmBtn');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            
+            btn.disabled = true;
+            progressContainer.classList.add('active');
+            
+            // Simulate progress
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                
+                progressFill.style.width = progress + '%';
+                
+                if (progress < 30) progressText.textContent = 'Mempersiapkan ruang...';
+                else if (progress < 60) progressText.textContent = 'Menggandakan data...';
+                else if (progress < 90) progressText.textContent = 'Mengkonfigurasi isolasi...';
+                else progressText.textContent = 'Selesai!';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        completeClone();
+                    }, 500);
+                }
+            }, 200);
+        }
+
+        // Complete Clone
+        function completeClone() {
+            // Mark as cloned
+            const appIndex = apps.findIndex(a => a.id === selectedApp.id);
+            if (appIndex !== -1) {
+                apps[appIndex].cloned = true;
+            }
+            
+            // Add to cloned list
+            const clonedApp = {
+                ...selectedApp,
+                cloneMethod: cloneMethod,
+                cloneId: Date.now()
+            };
+            clonedApps.push(clonedApp);
+            
+            // Update UI
+            renderApps();
+            updateStats();
+            closeModal();
+            showToast(`Berhasil menggandakan ${selectedApp.name}!`);
+            
+            selectedApp = null;
+        }
+
+        // Show App Detail
+        function showAppDetail(app) {
+            const isCloned = clonedApps.some(ca => ca.id === app.id);
+            const clonedData = clonedApps.find(ca => ca.id === app.id);
+            
+            const content = document.getElementById('detailContent');
+            content.innerHTML = `
+                <div class="app-icon-large ${app.class}">
+                    <i class="fab ${app.icon}"></i>
+                </div>
+                <h2>${app.name}${isCloned ? ' 2' : ''}</h2>
+                <p style="color:#888; margin-bottom:5px;">${app.package}</p>
+                <p style="color:#667eea; font-weight:600; margin-bottom:20px;">
+                    ${isCloned ? getMethodName(clonedData.cloneMethod) : 'Original'}
+                </p>
+                
+                <div class="detail-actions">
+                    <div class="detail-btn" onclick="launchApp('${app.name}')">
+                        <i class="fas fa-play"></i>
+                        <span>Buka</span>
+                    </div>
+                    <div class="detail-btn" onclick="showToast('Pengaturan dibuka')">
+                        <i class="fas fa-cog"></i>
+                        <span>Pengaturan</span>
+                    </div>
+                    <div class="detail-btn" onclick="showToast('Data dibersihkan')">
+                        <i class="fas fa-broom"></i>
+                        <span>Bersihkan</span>
+                    </div>
+                    ${isCloned ? `
+                    <div class="detail-btn" onclick="deleteClone(${app.id})" style="color:#e74c3c;">
+                        <i class="fas fa-trash" style="color:#e74c3c;"></i>
+                        <span>Hapus</span>
+                    </div>
+                    ` : `
+                    <div class="detail-btn" onclick="closeModal(); openCloneModal(apps.find(a => a.id === ${app.id}))">
+                        <i class="fas fa-clone"></i>
+                        <span>Gandakan</span>
+                    </div>
+                    `}
+                </div>
+            `;
+            
+            document.getElementById('detailModal').classList.add('active');
+        }
+
+        // Delete Clone
+        function deleteClone(appId) {
+            const appIndex = apps.findIndex(a => a.id === appId);
+            if (appIndex !== -1) {
+                apps[appIndex].cloned = false;
+            }
+            
+            clonedApps = clonedApps.filter(ca => ca.id !== appId);
+            
+            renderApps();
+            renderClonedApps();
+            updateStats();
+            closeModal();
+            showToast('Aplikasi terduplikasi dihapus', 'error');
+        }
+
+        // Launch App
+        function launchApp(appName) {
+            showToast(`Membuka ${appName}...`);
+            setTimeout(() => {
+                // Simulate app launch
+                alert(`🚀 ${appName} dibuka dalam ruang terisolasi!\n\nFitur ini memerlukan integrasi sistem Android untuk berjalan sepenuhnya.`);
+            }, 500);
+        }
+
+        // Show Add Modal
+        function showAddModal() {
+            showToast('Fitur tambah aplikasi manual akan segera hadir!');
+        }
+
+        // Update Stats
+        function updateStats() {
+            document.getElementById('totalApps').textContent = apps.length;
+            document.getElementById('clonedCount').textContent = clonedApps.length;
+            document.getElementById('activeCount').textContent = clonedApps.length;
+        }
+
+        // Show Toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            
+            toast.className = 'toast' + (type === 'error' ? ' error' : '');
+            toastMsg.textContent = message;
+            
+            // Update icon
+            const icon = toast.querySelector('i');
+            icon.className = type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close modal on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
